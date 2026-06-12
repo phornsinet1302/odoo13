@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_library_slip_tree" model="ir.ui.view">
+        <field name="name">library.slip.tree</field>
+        <field name="model">library.slip</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'borrowed'"
+                  decoration-success="state == 'returned'"
+                  decoration-muted="state == 'lost'">
+                <field name="name"/>
+                <field name="book_id"/>
+                <field name="student_id"/>
+                <field name="borrow_date"/>
+                <field name="return_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- LIBRARIAN FORM VIEW -->
+    <record id="view_library_slip_form" model="ir.ui.view">
+        <field name="name">library.slip.form</field>
+        <field name="model">library.slip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_return" type="object"
+                            string="Return Book" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'borrowed')]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="borrowed,returned,lost"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="book_id"/>
+                            <field name="student_id"/>
+                        </group>
+                        <group>
+                            <field name="borrow_date"/>
+                            <field name="return_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- STUDENT KANBAN for Borrowed Books -->
+    <record id="view_library_slip_student_kanban" model="ir.ui.view">
+        <field name="name">library.slip.student.kanban</field>
+        <field name="model">library.slip</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="book_id"/>
+                <field name="student_id"/>
+                <field name="borrow_date"/>
+                <field name="return_date"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record">
+                            <div class="oe_kanban_details">
+                                <strong><field name="book_id"/></strong>
+                                <div class="text-muted">
+                                    Borrowed: <field name="borrow_date"/>
+                                </div>
+                                <div class="text-muted">
+                                    Due back: <field name="return_date"/>
+                                </div>
+                                <div class="mt8">
+                                    <button t-if="record.state.raw_value == 'borrowed'"
+                                            name="action_return_wizard" type="object"
+                                            class="btn btn-sm btn-success">Return</button>
+                                    <button t-if="record.state.raw_value == 'borrowed'"
+                                            name="action_report_lost" type="object"
+                                            class="btn btn-sm btn-danger ml4">Report as Lost</button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- LIBRARIAN action -->
+    <record id="action_library_slip" model="ir.actions.act_window">
+        <field name="name">Borrowings</field>
+        <field name="res_model">library.slip</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record the first borrowing</p>
+        </field>
+    </record>
+
+    <!-- STUDENT Borrowed Books action — filtered to current user's active borrows -->
+    <record id="action_library_borrowed_books" model="ir.actions.act_window">
+        <field name="name">Borrowed Books</field>
+        <field name="res_model">library.slip</field>
+        <field name="view_mode">kanban,list</field>
+        <field name="domain">[('student_id.user_id', '=', uid), ('state', '=', 'borrowed')]</field>
+        <field name="views" eval="[(ref('view_library_slip_student_kanban'), 'kanban'), (False, 'list')]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">You have no books currently borrowed</p>
+        </field>
+    </record>
+
+</odoo>

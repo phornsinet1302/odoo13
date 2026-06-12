@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_lost_warning_wizard_form" model="ir.ui.view">
+        <field name="name">library.lost.warning.wizard.form</field>
+        <field name="model">library.lost.warning.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Book as Lost">
+                <group>
+                    <field name="book_id" readonly="1"/>
+                    <field name="price" readonly="1"/>
+                    <field name="slip_id" invisible="1"/>
+                </group>
+                <div class="alert alert-warning" role="alert">
+                    <strong>⚠ Warning:</strong> By reporting this book as lost, you acknowledge
+                    that you are responsible for the fine shown above. This action cannot be undone.
+                </div>
+                <footer>
+                    <button name="action_confirm_lost" type="object"
+                            string="I Understand — Report as Lost" class="btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===== TOP-LEVEL APP ===== -->
+    <menuitem id="menu_library_root"
+              name="Library"
+              sequence="10"
+              groups="library.group_library_student"/>
+
+    <!-- ===== BOOKS (everyone) ===== -->
+    <menuitem id="menu_library_books"
+              name="Books"
+              parent="menu_library_root"
+              sequence="10"/>
+
+    <!-- Librarian sees the librarian kanban (no buttons) -->
+    <menuitem id="menu_library_all_books_librarian"
+              name="All Books"
+              parent="menu_library_books"
+              action="action_library_book"
+              sequence="10"
+              groups="library.group_library_librarian"/>
+
+    <!-- Add new book wizard — Librarian only -->
+    <menuitem id="menu_library_add_book"
+              name="Add New Book"
+              parent="menu_library_books"
+              action="action_add_book_wizard"
+              sequence="20"
+              groups="library.group_library_librarian"/>
+
+    <!-- ===== STUDENTS (Librarian only) ===== -->
+    <menuitem id="menu_library_students"
+              name="Students"
+              parent="menu_library_root"
+              sequence="20"
+              groups="library.group_library_librarian"/>
+
+    <menuitem id="menu_library_all_students"
+              name="All Students"
+              parent="menu_library_students"
+              action="action_library_student"
+              sequence="10"/>
+
+    <menuitem id="menu_library_add_student"
+              name="Add New Student"
+              parent="menu_library_students"
+              action="action_add_student_wizard"
+              sequence="20"/>
+
+    <!-- ===== BORROWINGS (Librarian only) ===== -->
+    <menuitem id="menu_library_borrowings"
+              name="Borrowings"
+              parent="menu_library_root"
+              action="action_library_slip"
+              sequence="30"
+              groups="library.group_library_librarian"/>
+
+    <!-- ===== STUDENT SIDE MENUS ===== -->
+    <!-- All Books: student kanban with Check Out / Check Slip buttons -->
+    <menuitem id="menu_library_all_books_student"
+              name="All Books"
+              parent="menu_library_books"
+              action="action_library_book_student"
+              sequence="15"
+              groups="library.group_library_student"/>
+
+    <!-- Borrowed Books: slips for current student that are active -->
+    <menuitem id="menu_library_borrowed_books"
+              name="Borrowed Books"
+              parent="menu_library_books"
+              action="action_library_borrowed_books"
+              sequence="16"
+              groups="library.group_library_student"/>
+
+    <!-- ===== REPORTS ===== -->
+    <menuitem id="menu_library_reports"
+              name="Reports"
+              parent="menu_library_root"
+              sequence="50"
+              groups="library.group_library_student"/>
+
+    <menuitem id="menu_library_total_cost"
+              name="Total Cost Summary"
+              parent="menu_library_reports"
+              action="action_server_total_cost_summary"
+              sequence="10"/>
+
+</odoo>

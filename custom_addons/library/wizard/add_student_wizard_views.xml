@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_add_student_wizard_form" model="ir.ui.view">
+        <field name="name">library.add.student.wizard.form</field>
+        <field name="model">library.add.student.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add New Student">
+                <group>
+                    <field name="name"/>
+                    <field name="student_code"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="user_id"/>
+                    <field name="image" widget="image"/>
+                </group>
+                <footer>
+                    <button name="action_create_student" type="object"
+                            string="Create" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_add_student_wizard" model="ir.actions.act_window">
+        <field name="name">Add New Student</field>
+        <field name="res_model">library.add.student.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

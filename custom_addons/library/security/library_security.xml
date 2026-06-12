@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- A category groups our roles together on the Settings > Users form. -->
+        <record id="module_category_library" model="ir.module.category">
+            <field name="name">Library</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Role 1: Student. The "lower" role. -->
+        <record id="group_library_student" model="res.groups">
+            <field name="name">Student</field>
+            <field name="category_id" ref="module_category_library"/>
+        </record>
+
+        <!-- Role 2: Librarian. implied_ids means a Librarian automatically
+             also has every right of a Student, plus the extra ones we grant. -->
+        <record id="group_library_librarian" model="res.groups">
+            <field name="name">Librarian</field>
+            <field name="category_id" ref="module_category_library"/>
+            <field name="implied_ids" eval="[(4, ref('group_library_student'))]"/>
+        </record>
+    </data>
+</odoo>

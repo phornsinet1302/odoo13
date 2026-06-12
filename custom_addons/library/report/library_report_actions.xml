@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The PDF report definition -->
+    <record id="action_report_total_cost" model="ir.actions.report">
+        <field name="name">Total Cost Summary</field>
+        <field name="model">library.slip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library.report_total_cost_template</field>
+        <field name="report_file">library.report_total_cost_template</field>
+    </record>
+
+    <!-- Server action called by the menu — finds the current student's lost slips -->
+    <record id="action_server_total_cost_summary" model="ir.actions.server">
+        <field name="name">Total Cost Summary</field>
+        <field name="model_id" ref="model_library_slip"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_total_cost_summary()</field>
+    </record>
+
+</odoo>

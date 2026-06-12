@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_return_review_wizard_form" model="ir.ui.view">
+        <field name="name">library.return.review.wizard.form</field>
+        <field name="model">library.return.review.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Return Book">
+                <group string="Book Being Returned">
+                    <field name="book_id" readonly="1"/>
+                    <field name="slip_id" invisible="1"/>
+                </group>
+                <group string="Your Review (optional)">
+                    <field name="rating"/>
+                    <field name="comment" placeholder="Share your thoughts about this book..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm_return" type="object"
+                            string="Confirm Return" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

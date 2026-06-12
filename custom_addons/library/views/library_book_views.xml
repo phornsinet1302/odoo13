@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- LIBRARIAN KANBAN: no buttons, 4-state colour badges -->
+    <record id="view_library_book_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="state"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div class="text-muted">by <field name="author"/></div>
+                                <div class="mt4">
+                                    <span t-if="record.state.raw_value == 'available'"
+                                          class="badge badge-pill badge-success">Available</span>
+                                    <span t-if="record.state.raw_value == 'checked_out'"
+                                          class="badge badge-pill badge-danger">Checked Out</span>
+                                    <span t-if="record.state.raw_value == 'returned'"
+                                          class="badge badge-pill badge-info">Returned</span>
+                                    <span t-if="record.state.raw_value == 'lost'"
+                                          class="badge badge-pill badge-dark">Lost</span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- STUDENT KANBAN: Check Out + Check Slip buttons -->
+    <record id="view_library_book_student_kanban" model="ir.ui.view">
+        <field name="name">library.book.student.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div class="text-muted">by <field name="author"/></div>
+                                <div class="mt4">
+                                    <span t-if="record.state.raw_value == 'available'"
+                                          class="badge badge-pill badge-success">Available</span>
+                                    <span t-if="record.state.raw_value == 'checked_out'"
+                                          class="badge badge-pill badge-danger">Checked Out</span>
+                                    <span t-if="record.state.raw_value == 'returned'"
+                                          class="badge badge-pill badge-info">Returned</span>
+                                    <span t-if="record.state.raw_value == 'lost'"
+                                          class="badge badge-pill badge-dark">Lost</span>
+                                </div>
+                                <div class="mt8">
+                                    <button t-if="record.state.raw_value == 'available' or record.state.raw_value == 'returned'"
+                                            name="action_checkout" type="object"
+                                            class="btn btn-sm btn-primary mr4">Check Out</button>
+                                    <button t-if="record.state.raw_value == 'checked_out'"
+                                            name="action_check_slip" type="object"
+                                            class="btn btn-sm btn-secondary">Check Slip</button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- LIST VIEW -->
+    <record id="view_library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state == 'available' or state == 'returned'"
+                  decoration-danger="state == 'checked_out'"
+                  decoration-muted="state == 'lost'">
+                <field name="name"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <field name="price"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="available,checked_out,returned,lost"/>
+                </header>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="author"/>
+                        <field name="isbn"/>
+                        <field name="price"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- LIBRARIAN action -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">All Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- Force librarian action to use the librarian kanban (no buttons) -->
+    <record id="action_library_book_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_library_book_kanban"/>
+        <field name="act_window_id" ref="action_library_book"/>
+    </record>
+
+    <!-- STUDENT action -->
+    <record id="action_library_book_student" model="ir.actions.act_window">
+        <field name="name">All Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,form</field>
+    </record>
+
+    <!-- Force student action to use the student kanban (with buttons) -->
+    <record id="action_library_book_student_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_library_book_student_kanban"/>
+        <field name="act_window_id" ref="action_library_book_student"/>
+    </record>
+
+    <!-- "Check Book Reviews Summary" in the Action dropdown on book form/list.
+         Uses binding_model_id so it appears in the ⚙ Action menu. -->
+    <record id="action_check_book_reviews" model="ir.actions.act_window">
+        <field name="name">Check Book Reviews Summary</field>
+        <field name="res_model">library.review</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('book_id', '=', active_id)]</field>
+        <field name="binding_model_id" ref="model_library_book"/>
+        <field name="binding_view_types">form,list</field>
+    </record>
+
+</data>
+</odoo>
